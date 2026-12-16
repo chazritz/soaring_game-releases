@@ -1,5 +1,7 @@
 # Soaring Simulator — Prebuilt Downloads
 
+![Soaring Simulator — Discus-2b gliding along Big Sur with 3D air vectors and volumetric cumulus clouds](docs/screenshot.png)
+
 Real-time **Schempp-Hirth Discus-2b** sailplane simulator over the sculpted Big Sur California coastline, featuring a hybrid neural + GPU fluid atmosphere, whole-map volumetric clouds, and 240 Hz blade-element physics.
 
 ## Download
