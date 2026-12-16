@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soaring Simulator — Download</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121e31;
+      --border: #223450;
+      --text: #edf3fb;
+      --muted: #98aecb;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --gold: #f5b961;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #162b48 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { text-align: center; margin-bottom: 36px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 1.05rem; }
+
+    .hero-cta {
+      margin: 28px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 1.02rem;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.28);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 20px;
+      border-radius: 10px;
+      transition: border-color 0.12s ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+      margin: 34px 0 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card.detected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 { font-size: 1.2rem; display: flex; align-items: center; justify-content: space-between; }
+    .pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .note { color: var(--muted); font-size: 0.84rem; background: rgba(0,0,0,0.22); padding: 10px 12px; border-radius: 8px; }
+    .note code { color: var(--gold); font-size: 0.82rem; word-break: break-all; }
+    .dl-link {
+      display: block;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: #1b2d47;
+      border: 1px solid #2d466b;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .dl-link:hover { background: #233b5e; border-color: var(--accent); }
+    .dl-link.disabled { opacity: 0.5; pointer-events: none; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .section h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--accent); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .controls strong { color: var(--text); }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge" id="version-badge">Loading latest release...</div>
+      <h1>Soaring Simulator</h1>
+      <p class="sub">
+        Real-time Schempp-Hirth Discus-2b sailplane simulator over the Big Sur California coastline,
+        powered by a hybrid neural + GPU fluid atmosphere, whole-map volumetric clouds, and 240 Hz blade-element physics.
+      </p>
+      <div class="hero-cta">
+        <a id="primary-btn" class="btn-primary" href="https://github.com/chazritz/soaring_game-releases/releases/latest">
+          Download Latest Release
+        </a>
+        <a class="btn-secondary" href="https://github.com/chazritz/soaring_game-releases/releases">
+          All Releases &amp; Checksums
+        </a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card" id="card-windows">
+        <div>
+          <h2>Windows (x64) <span class="pill" id="pill-windows" style="display:none">Your OS</span></h2>
+          <p class="meta" id="meta-windows">Standard graphical installer (Setup.exe)</p>
+        </div>
+        <div class="note">
+          If Windows SmartScreen warns on an unsigned preview build, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
+        </div>
+        <a id="dl-windows" class="dl-link disabled" href="#">Checking release...</a>
+      </div>
+
+      <div class="card" id="card-macos">
+        <div>
+          <h2>macOS Universal <span class="pill" id="pill-macos" style="display:none">Your OS</span></h2>
+          <p class="meta" id="meta-macos">Apple Silicon &amp; Intel (.dmg installer)</p>
+        </div>
+        <div class="note">
+          Drag into <strong>Applications</strong>. For first launch of an unsigned preview build, run:<br />
+          <code>xattr -cr "/Applications/Soaring Simulator.app"</code>
+        </div>
+        <a id="dl-macos" class="dl-link disabled" href="#">Checking release...</a>
+      </div>
+
+      <div class="card" id="card-linux">
+        <div>
+          <h2>Linux (x64) <span class="pill" id="pill-linux" style="display:none">Your OS</span></h2>
+          <p class="meta" id="meta-linux">Self-contained portable archive (.tar.gz)</p>
+        </div>
+        <div class="note">
+          Extract anywhere and launch directly from that folder:<br />
+          <code>tar -xzf SoaringSimulator-*.tar.gz &amp;&amp; ./SoaringSimulator/run.sh</code>
+        </div>
+        <a id="dl-linux" class="dl-link disabled" href="#">Checking release...</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Quick Flight Controls (Keyboard &amp; PS5 / Xbox Gamepad)</h3>
+      <div class="controls">
+        <div><strong>Pitch / Roll:</strong> W/S, A/D, Arrows, or Left Stick</div>
+        <div><strong>Rudder:</strong> Q/E or Right Stick Left/Right</div>
+        <div><strong>Airbrakes / Brake:</strong> Space / Shift or Right Stick Pull Back</div>
+        <div><strong>Wind &amp; Controller Panel:</strong> Tab or Options / Start</div>
+        <div><strong>Wind Speed / Weather:</strong> - / = and 1 / 2 / 3</div>
+        <div><strong>Camera / Vectors / Respawn:</strong> C / V / R (L = Winch Launch)</div>
+      </div>
+    </div>
+
+    <footer>
+      <span id="checksum-wrap"></span>
+      Requires Vulkan (Windows / Linux) or Metal (macOS) GPU. &middot;
+      <a href="https://github.com/chazritz/soaring_game-releases/releases">GitHub Releases</a>
+    </footer>
+  </div>
+
+  <script>
+    const REPO = "chazritz/soaring_game-releases";
+    const ua = navigator.userAgent.toLowerCase();
+    const detectedOS = ua.includes("win") ? "windows" : (ua.includes("mac") ? "macos" : (ua.includes("linux") ? "linux" : null));
+    if (detectedOS) {
+      document.getElementById("card-" + detectedOS)?.classList.add("detected");
+      const pill = document.getElementById("pill-" + detectedOS);
+      if (pill) pill.style.display = "inline-block";
+    }
+
+    function fmtSize(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(rel => {
+        const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
+        document.getElementById("version-badge").textContent = `Latest: ${rel.tag_name}${date ? " · " + date : ""}`;
+        const assets = rel.assets || [];
+
+        const map = {
+          windows: assets.find(a => a.name.toLowerCase().endsWith(".exe")),
+          macos: assets.find(a => a.name.toLowerCase().endsWith(".dmg")),
+          linux: assets.find(a => a.name.toLowerCase().endsWith(".tar.gz") || a.name.toLowerCase().endsWith(".tgz")),
+        };
+
+        for (const [os, asset] of Object.entries(map)) {
+          const btn = document.getElementById("dl-" + os);
+          const meta = document.getElementById("meta-" + os);
+          if (asset) {
+            btn.href = asset.browser_download_url;
+            btn.textContent = `Download ${asset.name}`;
+            btn.classList.remove("disabled");
+            meta.textContent = `${fmtSize(asset.size)} · ${rel.tag_name}`;
+          } else {
+            btn.textContent = "Not available in this release";
+          }
+        }
+
+        if (detectedOS && map[detectedOS]) {
+          const p = document.getElementById("primary-btn");
+          p.href = map[detectedOS].browser_download_url;
+          p.textContent = `Download for ${detectedOS === "macos" ? "macOS" : (detectedOS === "windows" ? "Windows" : "Linux")} (${rel.tag_name} · ${fmtSize(map[detectedOS].size)})`;
+        }
+
+        const sums = assets.find(a => a.name === "SHA256SUMS.txt");
+        if (sums) {
+          document.getElementById("checksum-wrap").innerHTML = `<a href="${sums.browser_download_url}">SHA256SUMS.txt</a> &middot; `;
+        }
+      })
+      .catch(() => {
+        document.getElementById("version-badge").textContent = "First release build pending";
+        for (const os of ["windows", "macos", "linux"]) {
+          const btn = document.getElementById("dl-" + os);
+          btn.textContent = "Check Releases Page";
+          btn.href = `https://github.com/${REPO}/releases`;
+          btn.classList.remove("disabled");
+        }
+      });
+  </script>
+</body>
+</html>
